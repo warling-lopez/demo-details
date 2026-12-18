@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details by Yanely Pichardo · Catálogo (ejemplo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141114;--mute:#6d6269;--pink:#e2417f;--pink2:#fde6ef;--lil:#8e5bd6;--line:#efd9e3;--bg:#fffafc;--card:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.15}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:52px;height:52px;border-radius:50%;padding:3px;background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)}
+.logo .mark span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);font-family:"Great Vibes",cursive;font-size:22px;color:#fff}
+.logo b{font-family:"Playfair Display",serif;font-size:26px;display:block;line-height:1}
+.logo small{font-family:"Great Vibes",cursive;font-size:20px;color:#f3b6cf}
+.cart-btn{background:var(--pink);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px Inter,sans-serif;cursor:pointer}
+.hero{background:radial-gradient(circle at 85% 10%,#f6d3e2 0,transparent 45%),radial-gradient(circle at 10% 90%,#e6dafa 0,transparent 40%),var(--bg);padding:38px 0 26px}
+.hero h1{font-size:clamp(30px,5vw,50px);max-width:20ch}
+.hero p{color:var(--mute);max-width:60ch}
+.branches{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.branches span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:thin}
+.chips button{flex:0 0 auto;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 14px Inter,sans-serif;padding:0 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:14px 0 30px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;font-size:64px}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bd h3{font-size:19px}
+.bd p{margin:0;color:var(--mute);font-size:14px}
+.tag{align-self:flex-start;background:var(--pink2);color:#a8285c;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.price{font-weight:600}
+.price em{font-style:normal;font-weight:400;color:var(--mute);font-size:12px}
+.add{margin-top:auto;min-height:44px;border-radius:12px;border:0;background:var(--pink);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.add[data-in="1"]{background:var(--ink)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding-bottom:30px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{font-family:"Playfair Display",serif;color:var(--pink);font-size:22px;display:block}
+dialog{border:0;border-radius:20px;max-width:480px;width:calc(100% - 32px);padding:0;color:var(--ink)}
+dialog::backdrop{background:rgba(20,17,20,.6)}
+.dl{padding:20px;display:flex;flex-direction:column;gap:12px}
+.dl h2{font-size:24px}
+.line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0;font-size:15px}
+.line button{border:0;background:none;color:var(--pink);font:500 14px Inter,sans-serif;cursor:pointer;min-height:32px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:500}
+input,select,textarea{width:100%;min-height:46px;font:16px Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px}
+textarea{min-height:70px;padding:10px 12px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.act button{min-height:44px;border-radius:12px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.act .go{background:var(--pink);border-color:var(--pink);color:#fff}
+.bubble{background:#dcf8c6;color:#111;border-radius:12px;padding:12px 14px;white-space:pre-line;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin:0}
+.err{color:#b3261e;font-size:14px;margin:0}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:10px 20px 34px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.it{transition:transform .15s}.it:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="demo">Ejemplo preparado por Grolow para Details by Yanely Pichardo. No es la página oficial; los productos y precios son de muestra.</div>
+<header><div class="wrap">
+ <div class="logo"><div class="mark"><span>D</span></div><div><b>Details</b><small>by Yanely Pichardo</small></div></div>
+ <button class="cart-btn" id="cartBtn" type="button">Mi pedido (<span id="count">0</span>)</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <h1>Desayunos, rosas y regalos para cada ocasión</h1>
+ <p>Elige el arreglo, la ocasión y el local, y tu pedido le llega listo a Details por WhatsApp, con la fecha de entrega y la dedicatoria incluidas.</p>
+ <div class="branches"><span>📍 Los Jardines Metropolitanos</span><span>📍 Los Cocos de Jacagua</span></div>
+</div></section>
+
+<main class="wrap">
+ <div class="chips" id="chips" role="group" aria-label="Filtrar por ocasión"></div>
+ <div class="grid" id="grid"></div>
+
+ <h2 style="font-size:28px;margin:6px 0 12px">Así funciona</h2>
+ <div class="how">
+  <div><b>1. Elige</b>El cliente ve los arreglos por ocasión, con foto y precio, sin tener que preguntar por DM.</div>
+  <div><b>2. Completa</b>Pone la fecha, el local, para quién es y la dedicatoria de la tarjeta.</div>
+  <div><b>3. Llega a WhatsApp</b>El pedido le llega al local elegido con todos los datos, listo para confirmar.</div>
+ </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dl">
+ <h2 id="dlgT">Mi pedido</h2>
+ <div id="lines"></div>
+ <p class="note" id="empty">Todavía no has elegido nada.</p>
+ <form id="f" novalidate>
+  <div class="row">
+   <div><label for="br">Local</label><select id="br"><option>Los Jardines Metropolitanos</option><option>Los Cocos de Jacagua</option></select></div>
+   <div><label for="dt">Fecha de entrega</label><input id="dt" type="date"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <div><label for="nm">Tu nombre</label><input id="nm" autocomplete="name"></div>
+   <div><label for="to">Para quién es</label><input id="to"></div>
+  </div>
+  <div style="margin-top:10px"><label for="msg">Dedicatoria para la tarjeta</label><textarea id="msg" placeholder="Feliz cumpleaños, mamá..."></textarea></div>
+  <p class="err" id="er" role="alert"></p>
+ </form>
+ <div id="prev" hidden><p class="note">Este es el mensaje que le llegaría al local por WhatsApp:</p><div class="bubble" id="bub"></div><p class="note">En la versión real, se abre WhatsApp con este mensaje listo para enviar.</p></div>
+ <div class="act"><button type="button" id="close">Cerrar</button><button type="button" class="go" id="send">Enviar pedido por WhatsApp</button></div>
+</div></dialog>
+
+<footer>Ejemplo de Grolow · Las imágenes y precios son ilustrativos.</footer>
+
+<script>
+const OCC=["Todos","Cumpleaños","Amor","Desayunos","Para niños","Caballeros","Novias","Grabado"];
+const P=[
+ {n:"Arreglo floral en caja",o:"Amor",e:"💐",bg:"#fde6ef",d:"Rosas y flores de temporada en caja con lazo."},
+ {n:"Rosas rojas",o:"Amor",e:"🌹",bg:"#fde0e0",d:"Ramo de rosas rojas con papel coreano."},
+ {n:"Rosas amarillas",o:"Cumpleaños",e:"🌻",bg:"#fff3c8",d:"Ramo de rosas amarillas para alegrar el día."},
+ {n:"Ramo buchón",o:"Amor",e:"💝",bg:"#f7dcee",d:"Ramo grande y lleno, con perlas y moño."},
+ {n:"Desayuno sorpresa",o:"Desayunos",e:"🥐",bg:"#fbe9d7",d:"Bandeja con frutas, jugo, sándwich y detalle."},
+ {n:"Bandeja de picadera",o:"Desayunos",e:"🧀",bg:"#f4ecdc",d:"Quesos, embutidos, frutas y dulces."},
+ {n:"Set de cumpleaños",o:"Cumpleaños",e:"🎂",bg:"#ece2fb",d:"Globos, flores y un dulce para celebrar."},
+ {n:"Detalle para niña o niño",o:"Para niños",e:"🧸",bg:"#e3f0fb",d:"Peluche, globo y golosinas con su nombre."},
+ {n:"Detalle de bienvenida baby",o:"Para niños",e:"🍼",bg:"#e8f6ef",d:"Para la llegada del bebé, en tonos a elegir."},
+ {n:"Detalle para caballero",o:"Caballeros",e:"🎁",bg:"#e4e6ea",d:"Caja con bebida, snacks y tarjeta."},
+ {n:"Bouquet de novia",o:"Novias",e:"👰",bg:"#f6f1ea",d:"Bouquet a la medida del vestido y la boda."},
+ {n:"Caja de madera grabada",o:"Grabado",e:"🪵",bg:"#efe3d3",d:"Grabado a láser con nombre o frase."}
+];
+let occ="Todos";const cart=new Map();
+const $=id=>document.getElementById(id);
+function chips(){$("chips").innerHTML=OCC.map(o=>`<button type="button" aria-pressed="${o===occ}" data-o="${o}">${o}</button>`).join("")}
+function grid(){
+ const list=P.map((p,i)=>({...p,i})).filter(p=>occ==="Todos"||p.o===occ);
+ $("grid").innerHTML=list.map(p=>`<article class="it"><div class="ph" style="background:${p.bg}" aria-hidden="true">${p.e}</div><div class="bd"><span class="tag">${p.o}</span><h3>${p.n}</h3><p>${p.d}</p><div class="price">RD$ X,XXX <em>· aquí va tu precio</em></div><button type="button" class="add" data-i="${p.i}" data-in="${cart.has(p.i)?1:0}">${cart.has(p.i)?"Agregado ✓":"Agregar al pedido"}</button></div></article>`).join("");
+}
+function count(){let c=0;cart.forEach(v=>c+=v);$("count").textContent=c}
+function lines(){
+ const has=cart.size>0;$("empty").hidden=has;$("f").hidden=!has;$("send").hidden=!has;
+ $("lines").innerHTML=[...cart].map(([i,q])=>`<div class="line"><span>${q} × ${P[i].n}</span><button type="button" data-rm="${i}">Quitar</button></div>`).join("");
+}
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;occ=b.dataset.o;chips();grid()};
+$("grid").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const i=+b.dataset.i;cart.set(i,(cart.get(i)||0)+1);count();grid()};
+$("lines").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;cart.delete(+b.dataset.rm);count();lines();grid()};
+$("cartBtn").onclick=()=>{$("prev").hidden=true;$("er").textContent="";lines();$("dlg").showModal()};
+$("close").onclick=()=>$("dlg").close();
+$("send").onclick=()=>{
+ const nm=$("nm").value.trim(),dt=$("dt").value,to=$("to").value.trim();
+ if(!nm||!dt){$("er").textContent="Pon tu nombre y la fecha de entrega.";return}
+ $("er").textContent="";
+ const items=[...cart].map(([i,q])=>`• ${q} × ${P[i].n}`).join("\n");
+ const fecha=new Date(dt+"T12:00").toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long"});
+ $("bub").textContent=`Hola, Details 👋 Quiero hacer un pedido:\n${items}\n\nLocal: ${$("br").value}\nEntrega: ${fecha}\nPara: ${to||"(sin indicar)"}\nDedicatoria: ${$("msg").value.trim()||"(sin dedicatoria)"}\n\nMi nombre: ${nm}`;
+ $("prev").hidden=false;
+};
+const t=new Date();t.setDate(t.getDate()+1);$("dt").min=new Date().toISOString().slice(0,10);
+chips();grid();count();
+</script>
+</body>
+</html>
